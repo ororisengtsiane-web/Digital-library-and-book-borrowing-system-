@@ -1,0 +1,91 @@
+
+{% extends "library/base.html" %}
+
+{% block title %}Home | Digital Library{% endblock %}
+
+{% block content %}
+
+<!-- Welcome Section -->
+<div class="p-5 mb-4 bg-white rounded-3 shadow-sm">
+    <div class="container-fluid py-3">
+        <h1 class="display-5 fw-bold">Welcome to Our Digital Library</h1>
+        <p class="col-md-8 fs-5">
+            Discover a world of knowledge. Explore our collection of books,
+            find your next favourite read and enjoy learning.
+        </p>
+        <a href="#catalogue" class="btn btn-library btn-lg">
+            Explore Books
+        </a>
+    </div>
+</div>
+
+<!-- Library Statistics -->
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card text-center shadow-sm border-0">
+            <div class="card-body">
+                <h2 class="fw-bold">{{ total_books }}</h2>
+                <p class="mb-0">Books in Our Library</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Book Catalogue -->
+<section id="catalogue">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="fw-bold">Featured Books</h2>
+    </div>
+
+    <div class="row g-4">
+        {% for book in books %}
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 shadow-sm border-0">
+                    {% if book.cover_image %}
+                        <img src="{{ book.cover_image.url }}"
+                             class="card-img-top"
+                             alt="{{ book.title }}"
+                             style="height: 220px; object-fit: cover;">
+                    {% else %}
+                        <div class="bg-light text-center py-5">
+                            <span class="display-4">📚</span>
+                            <p class="mb-0 text-muted">No cover available</p>
+                        </div>
+                    {% endif %}
+
+                    <div class="card-body">
+                        <h5 class="card-title">{{ book.title }}</h5>
+
+                        <p class="text-muted mb-2">
+                            By {{ book.author|default:"Unknown author" }}
+                        </p>
+
+                        {% if book.genre %}
+                            <p class="small mb-2">
+                                {{ book.get_genre_display }}
+                            </p>
+                        {% endif %}
+
+                        <p class="card-text">
+                            {{ book.summary|default:book.description|truncatewords:18 }}
+                        </p>
+
+                        {% if book.is_available %}
+                            <span class="badge bg-success">Available</span>
+                        {% else %}
+                            <span class="badge bg-danger">Unavailable</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12">
+                <div class="alert alert-info">
+                    No books have been added to the library yet.
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

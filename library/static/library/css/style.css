@@ -1,0 +1,62 @@
+
+/* Digital Library Main Styling */
+
+body {
+    background-color: #f4f7fb;
+    color: #374151;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+/* Navigation */
+.library-navbar {
+    background-color: #1B3A6B;
+}
+
+.library-navbar .navbar-brand {
+    color: #ffffff;
+    font-size: 1.4rem;
+}
+
+.library-navbar .nav-link {
+    color: #ffffff;
+    margin-left: 12px;
+}
+
+.library-navbar .nav-link:hover {
+    color: #0D9488;
+}
+
+/* Main Content */
+main {
+    min-height: 70vh;
+}
+
+/* Footer */
+.library-footer {
+    background-color: #1B3A6B;
+    color: #ffffff;
+}
+
+.library-footer small {
+    color: #d1d5db;
+}
+
+/* Buttons */
+.btn-library {
+    background-color: #0D9488;
+    color: #ffffff;
+    border: none;
+}
+
+.btn-library:hover {
+    background-color: #0f766e;
+    color: #ffffff;
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+    .library-navbar .nav-link {
+        margin-left: 0;
+    }
+}
